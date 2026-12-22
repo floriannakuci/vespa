@@ -1,48 +1,429 @@
 <!DOCTYPE html>
-<html>
-<title>vespa exhibition</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
-<style>
-.mySlides {display:none;}
-</style>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motorcycles & Cars For Sale</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f5f7; color: #222; padding: 30px 20px; }
+
+    header { text-align: center; max-width: 1100px; margin: 0 auto 24px; }
+    h1 { font-size: 2rem; margin-bottom: 6px; }
+    .subtitle { color: #555; margin-bottom: 14px; }
+    .top-contact {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      font-size: 0.95rem;
+      background: #fff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .top-contact a { color: #0a7b3e; text-decoration: none; font-weight: 600; }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    .card-img-wrap { position: relative; }
+    .card img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 10px;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title { font-size: 1.05rem; font-weight: 600; }
+    .card-meta { font-size: 0.82rem; color: #777; margin-top: 3px; }
+    .card-price { font-size: 1.15rem; font-weight: 700; color: #0a7b3e; white-space: nowrap; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .slideshow {
+      position: relative;
+      background: #111;
+      height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slideshow img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      border: none;
+      padding: 10px 14px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    .prev-btn { left: 12px; }
+    .next-btn { right: 12px; }
+    .slide-counter {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .modal-details { padding: 22px; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .modal-price { font-size: 1.45rem; font-weight: 700; color: #0a7b3e; }
+    .modal-desc { color: #444; line-height: 1.55; margin-bottom: 20px; }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid #eee;
+      padding-top: 16px;
+    }
+    .btn-contact {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+    .btn-whatsapp { background: #25D366; }
+    .btn-call { background: #222; }
+    .btn-email { background: #0066cc; }
+
+    @media (max-width: 900px) { .grid-container { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      .grid-container { grid-template-columns: 1fr; }
+      .slideshow { height: 280px; }
+    }
+  </style>
+</head>
 <body>
 
-<h2 class="w3-center">Vespa exhibition</h2>
+  <header>
+    <h1>Motorcycles & Cars For Sale</h1>
+    <p class="subtitle">Click any vehicle to view photo gallery, specs, and contact options</p>
+    <div class="top-contact">
+      <span>Tirana Direct:</span>
+      <a id="topPhoneLink" href="tel:+355696260631">+355 69 626 0631</a>
+      <span>•</span>
+      <a id="topEmailLink" href="mailto:fl77or09@gmail.com">fl77or09@gmail.com</a>
+    </div>
+  </header>
 
-<div class="w3-content w3-display-container">
-  <img class="mySlides" src="vespa1.jpg" style="width:100%">
-  <img class="mySlides" src="vespa2.jpg" style="width:100%">
-  <img class="mySlides" src="vespa3.jpg" style="width:100%">
-  <img class="mySlides" src="vespa4.jpg" style="width:100%">
-  <img class="mySlides" src="vespa5.jpg" style="width:100%">
-  <img class="mySlides" src="vespa6.jpg" style="width:100%">
-  <img class="mySlides" src="harley.jpg" style="width:100%">
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterVehicles('All', this)">All Vehicles</button>
+    <button class="filter-btn" onclick="filterVehicles('Motorcycle', this)">Motorcycles</button>
+    <button class="filter-btn" onclick="filterVehicles('Car', this)">Cars</button>
+  </div>
 
+  <div class="grid-container" id="vehicleGrid"></div>
 
-  <button class="w3-button w3-black w3-display-left" onclick="plusDivs(-1)">&#10094;</button>
-  <button class="w3-button w3-black w3-display-right" onclick="plusDivs(1)">&#10095;</button>
-</div>
+  <div class="modal" id="vehicleModal">
+    <div class="modal-content">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <div class="slideshow">
+        <button class="nav-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+        <img id="slideImage" src="" alt="Vehicle Photo" />
+        <button class="nav-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+        <div class="slide-counter" id="slideCounter">1 / 1</div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-header">
+          <h2 id="modalTitle"></h2>
+          <span class="modal-price" id="modalPrice"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
 
-<script>
-var slideIndex = 1;
-showDivs(slideIndex);
+        <div class="contact-actions">
+          <a id="whatsappLink" class="btn-contact btn-whatsapp" target="_blank">WhatsApp Seller</a>
+          <a id="callLink" class="btn-contact btn-call">Call (Tirana)</a>
+          <a id="emailLink" class="btn-contact btn-email">Email (Gmail)</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
-function plusDivs(n) {
-  showDivs(slideIndex += n);
-}
+  <script>
+    // ==========================================
+    // 1. EDIT YOUR CONTACT INFO HERE
+    // ==========================================
+    const SELLER_PHONE = "+355696260631";
+    const SELLER_WHATSAPP = "19297565952";
+    const SELLER_EMAIL = "fl77or09@gmail.com";
 
-function showDivs(n) {
-  var i;
-  var x = document.getElementsByClassName("mySlides");
-  if (n > x.length) {slideIndex = 1}
-  if (n < 1) {slideIndex = x.length}
-  for (i = 0; i < x.length; i++) {
-    x[i].style.display = "none";  
-  }
-  x[slideIndex-1].style.display = "block";  
-}
-</script>
+    document.getElementById("topPhoneLink").href = `tel:${SELLER_PHONE}`;
+    document.getElementById("topPhoneLink").textContent = SELLER_PHONE;
+    document.getElementById("topEmailLink").href = `mailto:${SELLER_EMAIL}`;
+    document.getElementById("topEmailLink").textContent = SELLER_EMAIL;
 
+    // ==========================================
+    // 2. EDIT YOUR VEHICLES & .JPG FILENAMES HERE
+    // ==========================================
+    const vehicles = [
+      {
+        title: "Vespa GTS Super Tech 300",
+        type: "Motorcycle",
+        year: "2025",
+        price: "€6,500",
+        description: "Brand new Vespa GTS Super Tech 300, with latest technologies and upgrades.",
+        images: ["vespagts1.jpg", "vespagts2.jpg", "vespagts3.jpg"]
+      },
+      {
+        title: "Vespa Sprint Veloce",
+        type: "Motorcycle",
+        year: "1972",
+        price: "€6,500",
+        description: "Excellent original mint condition, Vespa Sprint Veloce 1972, no rust, 4 gears manual, ready to ride.",
+        images: ["sprint1.jpg", "sprint2.jpg", "sprint3.jpg", "sprint4.jpg", "sprint5.jpg"]
+      },
+      {
+        title: "Vespa Primavera ET3",
+        type: "Motorcycle",
+        year: "1972",
+        price: "€4,100",
+        description: "Mint condition, Primavera ET3 125cc, manual 4 gears, starts and runs great.",
+        images: ["primavera1.jpg", "primavera2.jpg"]
+      },
+      {
+        title: "Vespa PX200E",
+        type: "Motorcycle",
+        year: "1984",
+        price: "€4,500",
+        description: "Great mechanical shape, new tires and cables, starts first kick.",
+        images: ["polini1.jpg", "polini2.jpg", "polini3.jpg"]
+      },
+      {
+        title: "Vespa P200E",
+        type: "Motorcycle",
+        year: "1979",
+        price: "€4,500",
+        description: "Full mechanical overhaul, crisp clutch, zero rust.",
+        images: ["pxgreen1.jpg", "pxgreen2.jpg", "pxgreen3.jpg"]
+      },
+      {
+        title: "Range Rover Sport",
+        type: "Car",
+        year: "2010",
+        price: "€8,000",
+        description: "Well-maintained in good condition 4x4 Range Rover Sport, 3.0L TDV6.",
+        images: ["rangerover1.jpg", "rangerover2.jpg", "rangerover3.jpg"]
+      },
+      {
+        title: "Harley-Davidson Cruiser",
+        type: "Motorcycle",
+        year: "2015",
+        price: "€12,000",
+        description: "Low mileage, full chrome custom exhaust, leather saddlebags, garage kept.",
+        images: ["vrod1.jpg", "vrod2.jpg", "vrod3.jpg", "vrod4.jpg"]
+      },
+      {
+        title: "Piaggio Grillo",
+        type: "Motorcycle",
+        year: "1990",
+        price: "€1,000",
+        description: "Classic 1990 Piaggio Grillo moped in good running condition.",
+        images: ["grillo.jpg"]
+      }
+    ];
+
+    // ==========================================
+    // DO NOT EDIT BELOW THIS LINE
+    // ==========================================
+    let filteredList = [...vehicles];
+    let currentVehicle = 0;
+    let currentSlide = 0;
+
+    function renderGrid() {
+      const grid = document.getElementById("vehicleGrid");
+      grid.innerHTML = "";
+      filteredList.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openModal(index);
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${item.images[0]}" alt="${item.title}" />
+            <span class="photo-badge">${item.images.length} photo${item.images.length > 1 ? "s" : ""}</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-meta">${item.year} • ${item.type}</div>
+            </div>
+            <div class="card-price">${item.price}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterVehicles(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      filteredList = category === "All"
+        ? [...vehicles]
+        : vehicles.filter(v => v.type.toLowerCase() === category.toLowerCase());
+      renderGrid();
+    }
+
+    function openModal(index) {
+      currentVehicle = index;
+      currentSlide = 0;
+      const item = filteredList[index];
+      document.getElementById("modalTitle").textContent = `${item.title} (${item.year})`;
+      document.getElementById("modalPrice").textContent = item.price;
+      document.getElementById("modalDesc").textContent = item.description;
+
+      const msg = encodeURIComponent(`Hi, I'm interested in the ${item.title} (${item.price}) listed on your website.`);
+      document.getElementById("whatsappLink").href = `https://wa.me{SELLER_WHATSAPP}?text=${msg}`;
+      document.getElementById("callLink").href = `tel:${SELLER_PHONE}`;
+      document.getElementById("emailLink").href = `mailto:${SELLER_EMAIL}?subject=${encodeURIComponent("Inquiry: " + item.title)}&body=${msg}`;
+
+      updateSlide();
+      document.getElementById("vehicleModal").classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("vehicleModal").classList.remove("active");
+    }
+
+    function changeSlide(step) {
+      const total = filteredList[currentVehicle].images.length;
+      currentSlide = (currentSlide + step + total) % total;
+      updateSlide();
+    }
+
+    function updateSlide() {
+      const imgs = filteredList[currentVehicle].images;
+      document.getElementById("slideImage").src = imgs[currentSlide];
+      document.getElementById("slideCounter").textContent = `${currentSlide + 1} / ${imgs.length}`;
+    }
+
+    document.getElementById("vehicleModal").onclick = (e) => {
+      if (e.target.id === "vehicleModal") closeModal();
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("vehicleModal").classList.contains("active")) return;
+      if (e.key === "ArrowRight") changeSlide(1);
+      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderGrid();
+  </script>
 </body>
 </html>
